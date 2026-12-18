@@ -3,231 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>個人專屬英漢字典</title>
+  <title>我的個人專屬字典</title>
   <style>
     :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
+      --bg: #f5f7fb;
+      --card: #ffffff;
       --text: #1e293b;
-      --text-muted: #64748b;
+      --muted: #64748b;
       --border: #e2e8f0;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --danger: #ef4444;
-      --danger-hover: #dc2626;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-      --radius: 12px;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --input-bg: #ffffff;
+      --hover: #f8fafc;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
-    body.dark {
+    [data-theme="dark"] {
       --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273449;
+      --card: #1e293b;
       --text: #f1f5f9;
-      --text-muted: #94a3b8;
+      --muted: #94a3b8;
       --border: #334155;
-      --primary: #60a5fa;
-      --primary-hover: #3b82f6;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --input-bg: #0f172a;
+      --hover: #263348;
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      transition: background 0.2s, color 0.2s;
-      padding-bottom: 60px;
+      padding: 24px 16px 60px;
+      transition: background-color 0.2s, color 0.2s;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 24px 16px;
     }
 
     /* Header */
     header {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 24px;
     }
 
-    .title-group h1 {
-      font-size: 1.6rem;
+    header h1 {
+      font-size: 1.75rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .count-badge {
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 2px 10px;
-      border-radius: 999px;
+      gap: 8px;
     }
 
     .header-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    /* Buttons */
-    button, .btn {
+    button {
+      cursor: pointer;
       font-family: inherit;
       font-size: 0.9rem;
-      font-weight: 500;
-      padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--card);
       color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 8px 14px;
+      transition: all 0.15s ease;
     }
 
-    button:hover { background: var(--surface-2); }
+    button:hover {
+      background: var(--hover);
+    }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+      font-weight: 600;
     }
+
     .btn-primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
     }
 
     .btn-danger {
-      color: var(--danger);
+      color: #ef4444;
       border-color: transparent;
       background: transparent;
-      padding: 6px 8px;
+      padding: 4px 8px;
+      font-size: 0.85rem;
     }
+
     .btn-danger:hover {
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(239, 68, 68, 0.1);
     }
 
     .btn-icon {
-      padding: 6px 8px;
+      padding: 4px 8px;
+      font-size: 0.85rem;
       border-color: transparent;
       background: transparent;
-      color: var(--text-muted);
-    }
-    .btn-icon:hover {
-      background: var(--surface-2);
-      color: var(--text);
+      color: var(--muted);
     }
 
-    /* Card / Panel */
-    .panel {
-      background: var(--surface);
+    .btn-icon:hover {
+      color: var(--primary);
+      background: var(--hover);
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 14px;
       padding: 20px;
       box-shadow: var(--shadow);
       margin-bottom: 20px;
     }
 
     /* Form */
-    .add-form {
+    .form-grid {
       display: grid;
       grid-template-columns: 1.2fr 1.2fr 1fr;
       gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-      display: flex;
-      flex-direction: row;
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 12px;
     }
 
-    label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    input[type="text"], select {
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--input-bg);
       color: var(--text);
       font-size: 0.95rem;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s;
     }
 
-    input[type="text"]:focus, select:focus {
+    input:focus, select:focus {
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
     /* Controls */
     .controls-top {
       display: flex;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 10px;
+      align-items: center;
       margin-bottom: 14px;
     }
 
     .search-box {
       flex: 1;
-      min-width: 220px;
+      min-width: 200px;
     }
 
-    .toggle-group {
+    .view-toggle {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .pill-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pill {
-      font-size: 0.85rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .pill.active {
+    .tab-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
 
+    /* Category Pills */
+    .category-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .cat-pill .count {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      background: rgba(128, 128, 128, 0.18);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Alphabet Bar */
     .alpha-bar {
       display: flex;
       flex-wrap: wrap;
@@ -237,12 +243,12 @@
     }
 
     .alpha-btn {
+      padding: 4px 8px;
       min-width: 30px;
-      height: 30px;
-      padding: 0 6px;
       font-size: 0.8rem;
-      justify-content: center;
+      font-weight: 600;
       border-radius: 6px;
+      text-align: center;
     }
 
     .alpha-btn.active {
@@ -251,545 +257,575 @@
       border-color: var(--primary);
     }
 
-    /* Category Colors */
-    .cat-數學專業 { background: rgba(99, 102, 241, 0.14); color: #4f46e5; border-color: rgba(99, 102, 241, 0.3); }
-    .cat-財金專業 { background: rgba(16, 185, 129, 0.14); color: #059669; border-color: rgba(16, 185, 129, 0.3); }
-    .cat-日常用語 { background: rgba(245, 158, 11, 0.14); color: #d97706; border-color: rgba(245, 158, 11, 0.3); }
-    .cat-各科通用 { background: rgba(139, 92, 246, 0.14); color: #7c3aed; border-color: rgba(139, 92, 246, 0.3); }
-    .cat-面試專用 { background: rgba(244, 63, 94, 0.14); color: #e11d48; border-color: rgba(244, 63, 94, 0.3); }
+    /* Category Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
 
-    body.dark .cat-數學專業 { color: #a5b4fc; }
-    body.dark .cat-財金專業 { color: #6ee7b7; }
-    body.dark .cat-日常用語 { color: #fcd34d; }
-    body.dark .cat-各科通用 { color: #c4b5fd; }
-    body.dark .cat-面試專用 { color: #fda4af; }
+    .badge-math { background: #dbeafe; color: #1d4ed8; }
+    .badge-finance { background: #dcfce7; color: #15803d; }
+    .badge-daily { background: #fef3c7; color: #b45309; }
+    .badge-general { background: #f3e8ff; color: #7e22ce; }
+    .badge-interview { background: #ffe4e6; color: #be123c; }
 
-    /* Word List */
+    [data-theme="dark"] .badge-math { background: #1e3a8a; color: #bfdbfe; }
+    [data-theme="dark"] .badge-finance { background: #14532d; color: #bbf7d0; }
+    [data-theme="dark"] .badge-daily { background: #78350f; color: #fde68a; }
+    [data-theme="dark"] .badge-general { background: #581c87; color: #e9d5ff; }
+    [data-theme="dark"] .badge-interview { background: #881337; color: #fecdd3; }
+
+    /* Dictionary List */
     .group-section {
-      margin-bottom: 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
     }
 
     .group-header {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .group-title {
-      font-size: 1.05rem;
+      padding: 12px 18px;
+      background: var(--hover);
+      border-bottom: 1px solid var(--border);
       font-weight: 700;
+      font-size: 1rem;
     }
 
-    .word-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+    .word-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
     }
 
-    .word-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
+    .word-item:last-child {
+      border-bottom: none;
+    }
+
+    .word-item:hover {
+      background: var(--hover);
+    }
+
+    .word-main {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.12s;
+      gap: 3px;
+      flex: 1;
     }
 
-    .word-card:hover { transform: translateY(-2px); }
-
-    .card-top {
+    .word-top {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .word-en {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      word-break: break-word;
+      color: var(--primary);
     }
 
     .word-zh {
       font-size: 1rem;
-      color: var(--text);
-      margin-top: 2px;
+      font-weight: 500;
     }
 
     .word-note {
       font-size: 0.85rem;
-      color: var(--text-muted);
-      background: var(--surface-2);
-      padding: 6px 10px;
-      border-radius: 6px;
-      white-space: pre-wrap;
+      color: var(--muted);
     }
 
-    .card-footer {
+    .word-actions {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-top: 4px;
-    }
-
-    .cat-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 2px 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 2px;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     .empty-state {
       text-align: center;
       padding: 48px 20px;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 440px;
-      padding: 22px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal h2 {
-      font-size: 1.15rem;
-      margin-bottom: 16px;
-    }
-
-    .modal-body {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #1e293b;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s;
-      z-index: 200;
-    }
-
-    body.dark .toast {
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+      color: var(--muted);
     }
 
     @media (max-width: 720px) {
-      .add-form { grid-template-columns: 1fr; }
-      .form-group.full { flex-direction: column; }
+      .form-grid, .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .word-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .word-actions {
+        align-self: flex-end;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- 頂部標題與工具列 -->
     <header>
-      <div class="title-group">
-        <h1>
-          個人專屬英漢字典
-          <span class="count-badge" id="totalCount">0 個單字</span>
-        </h1>
-      </div>
+      <h1>📘 我的個人專屬字典</h1>
       <div class="header-actions">
-        <button id="exportJsonBtn" title="匯出 JSON 備份">匯出 JSON</button>
-        <button id="exportCsvBtn" title="匯出 CSV（Excel 可開啟）">匯出 CSV</button>
-        <button id="importJsonBtn" title="匯入 JSON 備份">匯入 JSON</button>
-        <input type="file" id="importFileInput" accept=".json" hidden />
-        <button id="themeToggleBtn" title="切換深淺色主題">深色模式</button>
+        <button id="themeBtn" title="切換深淺色">🌙 深色模式</button>
+        <button id="exportBtn" title="匯出 JSON 備份">⬇️ 匯出備份</button>
+        <button id="importBtn" title="從 JSON 檔還原">⬆️ 匯入備份</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" />
       </div>
     </header>
 
-    <!-- 新增單字表單 -->
-    <section class="panel">
-      <form id="addForm" class="add-form">
-        <div class="form-group">
-          <label for="wordInput">英文單字 *</label>
-          <input type="text" id="wordInput" placeholder="例如：Eigenvalue" required autocomplete="off" />
+    <!-- 新增 / 編輯單字表單 -->
+    <section class="card">
+      <form id="wordForm">
+        <input type="hidden" id="editId" value="" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="wordInput">英文單字 / 片語 *</label>
+            <input type="text" id="wordInput" placeholder="例如：Interpolation" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="translationInput">中文翻譯 *</label>
+            <input type="text" id="translationInput" placeholder="例如：內插法" required autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="categoryInput">單字種類 *</label>
+            <select id="categoryInput">
+              <option value="數學專業">數學專業</option>
+              <option value="財金專業">財金專業</option>
+              <option value="日常用語">日常用語</option>
+              <option value="各科通用">各科通用</option>
+              <option value="面試專用">面試專用</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="meaningInput">中文翻譯 *</label>
-          <input type="text" id="meaningInput" placeholder="例如：特徵值" required autocomplete="off" />
-        </div>
-        <div class="form-group">
-          <label for="categorySelect">分類</label>
-          <select id="categorySelect">
-            <option value="數學專業">數學專業</option>
-            <option value="財金專業">財金專業</option>
-            <option value="日常用語">日常用語</option>
-            <option value="各科通用">各科通用</option>
-            <option value="面試專用">面試專用</option>
-          </select>
-        </div>
-        <div class="form-group full">
-          <input type="text" id="noteInput" placeholder="例句、公式或補充筆記（選填）" autocomplete="off" />
-          <button type="submit" class="btn-primary" style="white-space: nowrap;">+ 新增單字</button>
+        <div class="form-row-2">
+          <input type="text" id="noteInput" placeholder="備註或例句（選填）" autocomplete="off" />
+          <div style="display:flex; gap:8px;">
+            <button type="submit" id="submitBtn" class="btn-primary">＋ 加入字典</button>
+            <button type="button" id="cancelEditBtn" style="display:none;">取消編輯</button>
+          </div>
         </div>
       </form>
     </section>
 
-    <!-- 搜尋、排序與篩選 -->
-    <section class="panel">
+    <!-- 搜尋、排序模式、種類與字母篩選 -->
+    <section class="card">
       <div class="controls-top">
-        <input type="text" id="searchInput" class="search-box" placeholder="搜尋英文、中文翻譯或筆記..." />
-        <div class="toggle-group">
-          <button id="viewModeBtn" class="btn-primary">檢視：種類分組 (組內 A-Z)</button>
-          <button id="sortOrderBtn">順序：A → Z</button>
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 搜尋英文單字、中文翻譯或備註..." />
+        <div class="view-toggle">
+          <button type="button" id="modeCategoryBtn" class="tab-btn active">依種類排（組內 A–Z）</button>
+          <button type="button" id="modeAlphaBtn" class="tab-btn">依字母排（A–Z）</button>
+          <button type="button" id="sortDirBtn">順序：A → Z</button>
         </div>
       </div>
 
-      <div class="pill-bar" id="categoryFilterBar"></div>
-      <div class="alpha-bar" id="alphaFilterBar"></div>
+      <!-- 種類篩選列 -->
+      <div class="category-bar" id="categoryBar"></div>
+
+      <!-- A-Z 字母快速篩選列 -->
+      <div class="alpha-bar" id="alphaBar"></div>
     </section>
 
-    <!-- 單字顯示區 -->
-    <main id="wordListContainer"></main>
+    <!-- 字典顯示區 -->
+    <main id="dictionaryList"></main>
   </div>
-
-  <!-- 編輯單字 Modal -->
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal">
-      <h2>編輯單字</h2>
-      <form id="editForm" class="modal-body">
-        <input type="hidden" id="editId" />
-        <div class="form-group">
-          <label for="editWord">英文單字 *</label>
-          <input type="text" id="editWord" required />
-        </div>
-        <div class="form-group">
-          <label for="editMeaning">中文翻譯 *</label>
-          <input type="text" id="editMeaning" required />
-        </div>
-        <div class="form-group">
-          <label for="editCategory">分類</label>
-          <select id="editCategory">
-            <option value="數學專業">數學專業</option>
-            <option value="財金專業">財金專業</option>
-            <option value="日常用語">日常用語</option>
-            <option value="各科通用">各科通用</option>
-            <option value="面試專用">面試專用</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="editNote">補充筆記</label>
-          <input type="text" id="editNote" />
-        </div>
-        <div class="modal-actions">
-          <button type="button" id="cancelEditBtn">取消</button>
-          <button type="submit" class="btn-primary">儲存變更</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 匯入模式選擇 Modal -->
-  <div class="modal-backdrop" id="importModal">
-    <div class="modal">
-      <h2>選擇匯入方式</h2>
-      <p id="importSummary" style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px;"></p>
-      <div class="modal-actions" style="justify-content: space-between; flex-wrap: wrap;">
-        <button type="button" id="cancelImportBtn">取消</button>
-        <div style="display: flex; gap: 8px;">
-          <button type="button" id="mergeImportBtn" class="btn-primary">合併匯入</button>
-          <button type="button" id="overwriteImportBtn" style="border-color: var(--danger); color: var(--danger);">覆蓋字典</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
 
   <script>
     const CATEGORIES = ["數學專業", "財金專業", "日常用語", "各科通用", "面試專用"];
-    const STORAGE_KEY = "personal_dictionary_words_v1";
-    const THEME_KEY = "personal_dictionary_theme_v1";
-
-    let words = loadWords();
-    let state = {
-      search: "",
-      category: "全部",
-      letter: "全部",
-      viewMode: "grouped", // 'grouped' | 'flat'
-      sortAsc: true,
+    const BADGE_CLASS = {
+      "數學專業": "badge-math",
+      "財金專業": "badge-finance",
+      "日常用語": "badge-daily",
+      "各科通用": "badge-general",
+      "面試專用": "badge-interview"
     };
-    let pendingImportData = null;
+
+    const STORAGE_KEY = "my_personal_dictionary_v1";
+
+    // 初次使用時的範例單字（可自行刪除）
+    const DEFAULT_WORDS = [
+      { id: "sample-1", word: "Convergence", translation: "收斂", category: "數學專業", note: "數列或級數趨近於某個極限值" },
+      { id: "sample-2", word: "Dividend", translation: "股利", category: "財金專業", note: "公司分配給股東的盈餘" },
+      { id: "sample-3", word: "Optimal", translation: "最佳的、最優的", category: "各科通用", note: "常見於數學、經濟與演算法" }
+    ];
+
+    // 狀態管理
+    let words = loadWords();
+    let selectedCategory = "全部";
+    let selectedLetter = "全部";
+    let viewMode = "category"; // "category" 或 "alpha"
+    let sortAsc = true;        // true: A->Z, false: Z->A
 
     // DOM 元素
-    const addForm = document.getElementById("addForm");
+    const wordForm = document.getElementById("wordForm");
+    const editIdInput = document.getElementById("editId");
     const wordInput = document.getElementById("wordInput");
-    const meaningInput = document.getElementById("meaningInput");
-    const categorySelect = document.getElementById("categorySelect");
+    const translationInput = document.getElementById("translationInput");
+    const categoryInput = document.getElementById("categoryInput");
     const noteInput = document.getElementById("noteInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
     const searchInput = document.getElementById("searchInput");
-    const viewModeBtn = document.getElementById("viewModeBtn");
-    const sortOrderBtn = document.getElementById("sortOrderBtn");
-    const categoryFilterBar = document.getElementById("categoryFilterBar");
-    const alphaFilterBar = document.getElementById("alphaFilterBar");
-    const wordListContainer = document.getElementById("wordListContainer");
-    const totalCount = document.getElementById("totalCount");
-    const themeToggleBtn = document.getElementById("themeToggleBtn");
-    const toastEl = document.getElementById("toast");
+    const modeCategoryBtn = document.getElementById("modeCategoryBtn");
+    const modeAlphaBtn = document.getElementById("modeAlphaBtn");
+    const sortDirBtn = document.getElementById("sortDirBtn");
+    const categoryBar = document.getElementById("categoryBar");
+    const alphaBar = document.getElementById("alphaBar");
+    const dictionaryList = document.getElementById("dictionaryList");
 
-    // 編輯 Modal
-    const editModal = document.getElementById("editModal");
-    const editForm = document.getElementById("editForm");
-    const editId = document.getElementById("editId");
-    const editWord = document.getElementById("editWord");
-    const editMeaning = document.getElementById("editMeaning");
-    const editCategory = document.getElementById("editCategory");
-    const editNote = document.getElementById("editNote");
+    const themeBtn = document.getElementById("themeBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const importBtn = document.getElementById("importBtn");
+    const importFile = document.getElementById("importFile");
 
-    // 匯入 Modal
-    const importModal = document.getElementById("importModal");
-    const importSummary = document.getElementById("importSummary");
-    const importFileInput = document.getElementById("importFileInput");
-
-    // 初始化主題
-    function initTheme() {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === "dark") {
-        document.body.classList.add("dark");
-        themeToggleBtn.textContent = "淺色模式";
-      }
-    }
-
-    themeToggleBtn.addEventListener("click", () => {
-      const isDark = document.body.classList.toggle("dark");
-      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-      themeToggleBtn.textContent = isDark ? "淺色模式" : "深色模式";
-    });
-
-    // 存取 localStorage
+    // 讀取與儲存資料
     function loadWords() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {
-        console.error(e);
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_WORDS));
+        return [...DEFAULT_WORDS];
       }
-      // 首次開啟提供範例單字
-      return [
-        { id: "sample-1", word: "Eigenvalue", meaning: "特徵值", category: "數學專業", note: "Av = λv", createdAt: Date.now() },
-        { id: "sample-2", word: "Arbitrage", meaning: "套利", category: "財金專業", note: "利用市場價差獲取無風險利潤", createdAt: Date.now() },
-        { id: "sample-3", word: "Takeaway", meaning: "重點、收穫", category: "日常用語", note: "What's your main takeaway?", createdAt: Date.now() },
-        { id: "sample-4", word: "Methodology", meaning: "研究方法", category: "各科通用", note: "論文與報告常用字", createdAt: Date.now() },
-        { id: "sample-5", word: "Scalable", meaning: "具擴展性的", category: "面試專用", note: "We built a scalable solution.", createdAt: Date.now() }
-      ];
+      try {
+        return JSON.parse(saved);
+      } catch {
+        return [];
+      }
     }
 
     function saveWords() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
     }
 
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(showToast.timer);
-      showToast.timer = setTimeout(() => toastEl.classList.remove("show"), 2400);
-    }
-
+    // 防止 XSS 的跳脫函式
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/'/g, "&#039;");
     }
 
+    // 英文發音
     function speakWord(text) {
-      if (!("speechSynthesis" in window)) {
-        showToast("此瀏覽器不支援語音朗讀");
-        return;
-      }
+      if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-US";
-      utter.rate = 0.95;
       window.speechSynthesis.speak(utter);
     }
 
-    // 新增單字
-    addForm.addEventListener("submit", (e) => {
+    // 取得單字首字母（A-Z，非英文字母歸類為 #）
+    function getFirstLetter(word) {
+      const first = (word || "").trim().charAt(0).toUpperCase();
+      return /^[A-Z]$/.test(first) ? first : "#";
+    }
+
+    // 新增或更新單字
+    wordForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const word = wordInput.value.trim();
-      const meaning = meaningInput.value.trim();
-      const category = categorySelect.value;
+      const translation = translationInput.value.trim();
+      const category = categoryInput.value;
       const note = noteInput.value.trim();
+      if (!word || !translation) return;
 
-      if (!word || !meaning) return;
+      const editId = editIdInput.value;
+      if (editId) {
+        const target = words.find(w => w.id === editId);
+        if (target) {
+          target.word = word;
+          target.translation = translation;
+          target.category = category;
+          target.note = note;
+        }
+        resetForm();
+      } else {
+        words.push({
+          id: "w-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+          word,
+          translation,
+          category,
+          note
+        });
+        wordForm.reset();
+        categoryInput.value = category; // 保留剛選的分類，方便連續輸入同類單字
+      }
 
-      const exists = words.some((w) => w.word.toLowerCase() === word.toLowerCase());
-      if (exists) {
-        showToast(`「${word}」已經在字典裡囉！`);
-        wordInput.focus();
+      saveWords();
+      render();
+      wordInput.focus();
+    });
+
+    function resetForm() {
+      editIdInput.value = "";
+      wordForm.reset();
+      submitBtn.textContent = "＋ 加入字典";
+      cancelEditBtn.style.display = "none";
+    }
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    function startEdit(id) {
+      const item = words.find(w => w.id === id);
+      if (!item) return;
+      editIdInput.value = item.id;
+      wordInput.value = item.word;
+      translationInput.value = item.translation;
+      categoryInput.value = item.category;
+      noteInput.value = item.note || "";
+      submitBtn.textContent = "💾 儲存修改";
+      cancelEditBtn.style.display = "inline-block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      wordInput.focus();
+    }
+
+    function deleteWord(id) {
+      const item = words.find(w => w.id === id);
+      if (!item) return;
+      if (confirm(`確定要刪除「${item.word}」嗎？`)) {
+        words = words.filter(w => w.id !== id);
+        if (editIdInput.value === id) resetForm();
+        saveWords();
+        render();
+      }
+    }
+
+    // 篩選與排序控制
+    searchInput.addEventListener("input", render);
+
+    modeCategoryBtn.addEventListener("click", () => {
+      viewMode = "category";
+      modeCategoryBtn.classList.add("active");
+      modeAlphaBtn.classList.remove("active");
+      render();
+    });
+
+    modeAlphaBtn.addEventListener("click", () => {
+      viewMode = "alpha";
+      modeAlphaBtn.classList.add("active");
+      modeCategoryBtn.classList.remove("active");
+      render();
+    });
+
+    sortDirBtn.addEventListener("click", () => {
+      sortAsc = !sortAsc;
+      sortDirBtn.textContent = sortAsc ? "順序：A → Z" : "順序：Z → A";
+      render();
+    });
+
+    // 繪製種類篩選按鈕
+    function renderCategoryBar() {
+      const allTabs = ["全部", ...CATEGORIES];
+      categoryBar.innerHTML = allTabs.map(cat => {
+        const count = cat === "全部"
+          ? words.length
+          : words.filter(w => w.category === cat).length;
+        const active = selectedCategory === cat ? "active" : "";
+        return `
+          <button type="button" class="cat-pill tab-btn ${active}" data-cat="${cat}">
+            ${cat} <span class="count">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      categoryBar.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.dataset.cat;
+          render();
+        });
+      });
+    }
+
+    // 繪製 A-Z 篩選列
+    function renderAlphaBar() {
+      const letters = ["全部", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""), "#"];
+      alphaBar.innerHTML = letters.map(letter => {
+        const active = selectedLetter === letter ? "active" : "";
+        return `<button type="button" class="alpha-btn ${active}" data-letter="${letter}">${letter}</button>`;
+      }).join("");
+
+      alphaBar.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedLetter = btn.dataset.letter;
+          render();
+        });
+      });
+    }
+
+    // 單筆單字 HTML
+    function createWordRowHtml(item, showBadge) {
+      const badgeHtml = showBadge
+        ? `<span class="badge ${BADGE_CLASS[item.category] || ""}">${escapeHtml(item.category)}</span>`
+        : "";
+      const noteHtml = item.note
+        ? `<div class="word-note">${escapeHtml(item.note)}</div>`
+        : "";
+
+      return `
+        <div class="word-item">
+          <div class="word-main">
+            <div class="word-top">
+              <span class="word-en">${escapeHtml(item.word)}</span>
+              <span class="word-zh">${escapeHtml(item.translation)}</span>
+              ${badgeHtml}
+            </div>
+            ${noteHtml}
+          </div>
+          <div class="word-actions">
+            <button type="button" class="btn-icon" onclick="speakWord('${escapeHtml(item.word).replace(/'/g, "\\'")}')" title="發音">🔊</button>
+            <button type="button" class="btn-icon" onclick="startEdit('${item.id}')" title="編輯">✏️</button>
+            <button type="button" class="btn-danger" onclick="deleteWord('${item.id}')" title="刪除">🗑️</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 主渲染函式
+    function render() {
+      renderCategoryBar();
+      renderAlphaBar();
+
+      const query = searchInput.value.trim().toLowerCase();
+
+      // 1. 篩選
+      const filtered = words.filter(item => {
+        const matchCat = selectedCategory === "全部" || item.category === selectedCategory;
+        const matchLetter = selectedLetter === "全部" || getFirstLetter(item.word) === selectedLetter;
+        const matchQuery = !query ||
+          item.word.toLowerCase().includes(query) ||
+          item.translation.toLowerCase().includes(query) ||
+          (item.note && item.note.toLowerCase().includes(query));
+        return matchCat && matchLetter && matchQuery;
+      });
+
+      // 2. 依英文字母順序排序
+      filtered.sort((a, b) => {
+        const cmp = a.word.localeCompare(b.word, "en", { sensitivity: "base" });
+        return sortAsc ? cmp : -cmp;
+      });
+
+      if (filtered.length === 0) {
+        dictionaryList.innerHTML = `
+          <div class="card empty-state">
+            目前沒有符合條件的單字，快從上方新增一個吧！
+          </div>
+        `;
         return;
       }
 
-      words.push({
-        id: "w-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-        word,
-        meaning,
-        category,
-        note,
-        createdAt: Date.now(),
-      });
-
-      saveWords();
-      wordInput.value = "";
-      meaningInput.value = "";
-      noteInput.value = "";
-      wordInput.focus();
-      render();
-      showToast(`已新增「${word}」到 ${category}`);
-    });
-
-    // 建立篩選列
-    function renderFilterBars() {
-      const catCounts = { 全部: words.length };
-      CATEGORIES.forEach((c) => (catCounts[c] = 0));
-      words.forEach((w) => {
-        if (catCounts[w.category] !== undefined) catCounts[w.category]++;
-      });
-
-      categoryFilterBar.innerHTML = ["全部", ...CATEGORIES]
-        .map(
-          (cat) => `
-          <button class="pill ${state.category === cat ? "active" : ""}" data-cat="${cat}">
-            ${cat} (${catCounts[cat] || 0})
-          </button>`
-        )
-        .join("");
-
-      const letters = ["全部", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
-      alphaFilterBar.innerHTML = letters
-        .map(
-          (l) => `
-          <button class="alpha-btn ${state.letter === l ? "active" : ""}" data-letter="${l}">
-            ${l}
-          </button>`
-        )
-        .join("");
-    }
-
-    categoryFilterBar.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-cat]");
-      if (!btn) return;
-      state.category = btn.dataset.cat;
-      render();
-    });
-
-    alphaFilterBar.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-letter]");
-      if (!btn) return;
-      state.letter = btn.dataset.letter;
-      render();
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      state.search = e.target.value.trim().toLowerCase();
-      renderList();
-    });
-
-    viewModeBtn.addEventListener("click", () => {
-      state.viewMode = state.viewMode === "grouped" ? "flat" : "grouped";
-      viewModeBtn.textContent =
-        state.viewMode === "grouped"
-          ? "檢視：種類分組 (組內 A-Z)"
-          : "檢視：全部字母排序";
-      renderList();
-    });
-
-    sortOrderBtn.addEventListener("click", () => {
-      state.sortAsc = !state.sortAsc;
-      sortOrderBtn.textContent = state.sortAsc ? "順序：A → Z" : "順序：Z → A";
-      renderList();
-    });
-
-    function getFilteredWords() {
-      return words
-        .filter((item) => {
-          if (state.category !== "全部" && item.category !== state.category) return false;
-          if (state.letter !== "全部") {
-            const first = (item.word.trim()[0] || "").toUpperCase();
-            if (first !== state.letter) return false;
-          }
-          if (state.search) {
-            const haystack = `${item.word}${item.meaning} ${item.note \vert{}\vert{} ""} ${item.category}`.toLowerCase();
-            if (!haystack.includes(state.search)) return false;
-          }
-          return true;
-        })
-        .sort((a, b) => {
-          const cmp = a.word.localeCompare(b.word, "en", { sensitivity: "base" });
-          return state.sortAsc ? cmp : -cmp;
-        });
-    }
-
-    function createCardHtml(item) {
-      return `
-        <article class="word-card" data-id="${escapeHtml(item.id)}">
-          <div>
-            <div class="card-top">
-              <div>
-                <div class="word-en">${escapeHtml(item.word)}</div>
-                <div class="word-zh">${escapeHtml(item.meaning)}</div>
+      // 3. 依顯示模式分組渲染
+      if (viewMode === "category") {
+        const catsToShow = selectedCategory === "全部" ? CATEGORIES : [selectedCategory];
+        dictionaryList.innerHTML = catsToShow.map(cat => {
+          const groupWords = filtered.filter(w => w.category === cat);
+          if (groupWords.length === 0) return "";
+          return `
+            <section class="group-section">
+              <div class="group-header">
+                <span><span class="badge ${BADGE_CLASS[cat]}">${cat}</span></span>
+                <span style="font-size:0.85rem; color:var(--muted);">${groupWords.length} 個單字（${sortAsc ? "A–Z" : "Z–A"}）</span>
               </div>
-              <button class="btn-icon" data-action="speak" title="美式發音">🔊</button>
+              <div>
+                ${groupWords.map(w => createWordRowHtml(w, false)).join("")}
+              </div>
+            </section>
+          `;
+        }).join("");
+      } else {
+        // 依首字母分組
+        const letterMap = new Map();
+        filtered.forEach(w => {
+          const letter = getFirstLetter(w.word);
+          if (!letterMap.has(letter)) letterMap.set(letter, []);
+          letterMap.get(letter).push(w);
+        });
+
+        dictionaryList.innerHTML = Array.from(letterMap.entries()).map(([letter, groupWords]) => `
+          <section class="group-section">
+            <div class="group-header">
+              <span>${letter}</span>
+              <span style="font-size:0.85rem; color:var(--muted);">${groupWords.length} 個單字</span>
             </div>
-            ${item.
+            <div>
+              ${groupWords.map(w => createWordRowHtml(w, true)).join("")}
+            </div>
+          </section>
+        `).join("");
+      }
+    }
+
+    // 深淺色切換
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("dict_theme", theme);
+      themeBtn.textContent = theme === "dark" ? "☀️ 淺色模式" : "🌙 深色模式";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // 匯出 JSON 備份
+    exportBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(words, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `my-dictionary-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // 匯入 JSON 備份
+    importBtn.addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!Array.isArray(imported)) throw new Error("格式錯誤");
+          if (confirm(`讀取到 ${imported.length} 筆單字，要覆蓋目前的字典嗎？（按取消可改為合併）`)) {
+            words = imported;
+          } else {
+            const existingKeys = new Set(words.map(w => w.word.toLowerCase() + "|" + w.category));
+            imported.forEach(item => {
+              const key = (item.word || "").toLowerCase() + "|" + item.category;
+              if (!existingKeys.has(key)) words.push(item);
+            });
+          }
+          saveWords();
+          render();
+          alert("匯入成功！");
+        } catch {
+          alert("匯入失敗，請確認檔案是正確的 JSON 備份檔。");
+        }
+        importFile.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    // 初始化
+    applyTheme(localStorage.getItem("dict_theme") || "light");
+    render();
+  </script>
+</body>
+</html>
